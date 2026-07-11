@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "../00-agent-profiles/classify-postings"
+		},
+		{
+			"path": "./"
+		},
+		{
+			"path": "../BaseResume"
+		}
+	],
+	"settings": {}
+}
