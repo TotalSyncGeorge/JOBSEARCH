@@ -32,6 +32,7 @@
 \newflag{MF}{false}        % if we are targetting mainframe modernization jobs
 \newflag{EMBEDDED}{false}  % if we are targetting firmware/embedded jobs
 \newflag{COMPILER}{false}  % if we are targetting compiler-related jobs
+\newflag{STORAGE}{false}   % if we are targetting storage/data-path jobs (tagline only)
 \newflag{DOTNET}{true}     % if we are targetting C#/.NET shops; add MF for COBOL -> C#/.NET jobs, e.g. PowerSchool req 52621
 
 \pagenumbering{gobble}
@@ -67,11 +68,35 @@
   \end{tabularx}\vspace{2pt}
 }
 
+% Tagline: the first match wins, so EMBEDDED, COMPILER or STORAGE takes effect even if DOTNET is left on.
+%   1. EMBEDDED
+%   2. COMPILER
+%   3. STORAGE
+%   4. MF: mainframe modernization (DOTNET puts C#/.NET first as the target, otherwise Java/C#)
+%   5. DOTNET alone: plain C#/.NET back end
+%   6. none of them: distributed systems
+\newcommand{\tagline}{%
+  Principal Software Engineer \textbar\ %
+  \IFELSE{EMBEDDED}{%
+    Embedded Linux and firmware: board bring-up, device drivers, Bluetooth%
+  }{\IFELSE{COMPILER}{%
+    Code translation tooling: parsing, IR, code generation, equivalence checks%
+  }{\IFELSE{STORAGE}{%
+    Storage data path in C++: deduplication, replication, copy-on-write B-trees%
+  }{\IFELSE{MF}{%
+    Mainframe modernization: COBOL-to-\IFELSE{DOTNET}{C\#/.NET}{Java/C\#} conversion tooling%
+  }{\IFELSE{DOTNET}{%
+    C\#/.NET back end: microservices on AWS, application modernization%
+  }{%
+    Distributed systems: control planes, multi-datacenter HA, replication%
+  }}}}}%
+}
+
 \begin{document}
 
 {\centering
   {\fontsize{21}{23}\selectfont\bfseries GEORGE TATAR}\\[8pt]
-  \IF{TAGLINE}{{\normalsize\color{accent}\IFELSE{DOTNET}{Principal-level software engineer \textbar\ 25 years modernizing legacy systems into C\#/.NET services on the cloud}{Principal-level software engineer \textbar\ 25 years in distributed systems, storage, and cloud migration}\\}}%
+  \IF{TAGLINE}{{\normalsize\color{accent}\tagline\\}}%
   {\normalsize\color{textgray}Needham, MA \textbar\ (617) 515-9081 \textbar\ \href{mailto:gtatar@tatar-family.com}{gtatar@tatar-family.com}}\\
 \par}
 
