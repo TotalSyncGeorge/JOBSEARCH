@@ -32,6 +32,7 @@
 \newflag{MF}{false}        % if we are targetting mainframe modernization jobs
 \newflag{EMBEDDED}{false}  % if we are targetting firmware/embedded jobs
 \newflag{COMPILER}{false}  % if we are targetting compiler-related jobs
+\newflag{DOTNET}{true}     % if we are targetting C#/.NET shops; add MF for COBOL -> C#/.NET jobs, e.g. PowerSchool req 52621
 
 \pagenumbering{gobble}
 \setlength{\parindent}{0pt}
@@ -70,7 +71,7 @@
 
 {\centering
   {\fontsize{21}{23}\selectfont\bfseries GEORGE TATAR}\\[8pt]
-  \IF{TAGLINE}{{\normalsize\color{accent}Principal-level software engineer \textbar\ 25 years in distributed systems, storage, and cloud migration\\}}%
+  \IF{TAGLINE}{{\normalsize\color{accent}\IFELSE{DOTNET}{Principal-level software engineer \textbar\ 25 years modernizing legacy systems into C\#/.NET services on the cloud}{Principal-level software engineer \textbar\ 25 years in distributed systems, storage, and cloud migration}\\}}%
   {\normalsize\color{textgray}Needham, MA \textbar\ (617) 515-9081 \textbar\ \href{mailto:gtatar@tatar-family.com}{gtatar@tatar-family.com}}\\
 \par}
 
@@ -78,9 +79,15 @@
   \resheader{SUMMARY}
   \vspace{5.6pt}
 
+  \IFELSE{DOTNET}{%
+  Build and own an automated conversion factory that turns millions of lines of legacy \IFELSE{MF}{COBOL}{code} into functionally equivalent, maintainable C\#/.NET services, orchestrating translate $\to$ refactor $\to$ validate with automated equivalence checks{\inlinebullet}
+  Decomposed a legacy .NET/SQL~Server monolith into $\sim$70 domain-aligned microservices for a 1{,}000-engineer org's AWS migration{\inlinebullet}
+  Built clean-room compatibility layers straight from protocol specs that external clients could not tell apart from the real system.
+  }{%
   Currently building automated code-conversion tooling and runtime libraries that turn millions of lines of legacy code into C\#/Java cloud services{\inlinebullet}
   Re-architected a single-DC SaaS control plane to survive full-datacenter loss{\inlinebullet}
   Built a clean-room Microsoft Exchange-compatible sync server; iOS and Android couldn't tell it from Exchange.
+  }%
 }%
 
 \IF{SKILLS}{%
@@ -98,15 +105,13 @@
 
 \resheader{EXPERIENCE}
 
-\jobheading{AMDOCS}{2023-present}{\IFELSE{MF}{Mainframe Modernization Engineer}{Cloud Migration Engineer, Platform \& Tooling}}{Remote}
+\jobheading{AMDOCS}{2023-present}{\IFELSE{MF}{\IFELSE{DOTNET}{Modernization Engineer, Platform \& Tooling}{Mainframe Modernization Engineer}}{Cloud Migration Engineer, Platform \& Tooling}}{Remote}
 \begin{itemize}
-%\item Architect and implement core components of an automated mainframe-to-cloud migration platform used by enterprise customers to modernize production COBOL workloads onto cloud infrastructure.
 \item Architect and implement core components of an automated mainframe-to-cloud migration platform.
-\item Build code conversion tools that transform millions of lines of legacy \IF{MF}{COBOL, JCL, and CICS }applications into functionally equivalent C\# and Java, preserving control flow, data layouts, and runtime semantics.
+\item Build code conversion tools that transform millions of lines of legacy \IF{MF}{COBOL, JCL, and CICS }applications into functionally equivalent \IFELSE{DOTNET}{C\#/.NET}{C\# and Java}, preserving control flow, data layouts, and runtime semantics.
 \item Develop ETL tooling to migrate schemas and data from legacy databases\IF{MF}{ (DB2, ADABAS, IDMS)} to modern SQL platforms such as SQL Server, Oracle, and PostgreSQL.
-\item Develop Java and C\# compatibility libraries that faithfully emulate mainframe features on Linux and Windows.
-%\item Designed the containerized runtime platform for migrated workloads, packaging converted C\# and Java services with Docker and deploying them to Kubernetes on Amazon EKS.
-\item C\#, Java, SQL Server, Oracle, PostgreSQL.
+\item Develop \IFELSE{DOTNET}{C\#/.NET}{Java and C\#} compatibility libraries that faithfully emulate mainframe features on Linux and Windows.
+\item C\#\IF{DOTNET}{, .NET}, Java, SQL Server, Oracle, PostgreSQL.
 \end{itemize}
 
 \jobheading{ZYRLO, LLC}{2021-2023}{Software Architect}{Sudbury, MA}
